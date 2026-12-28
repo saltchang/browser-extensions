@@ -1,0 +1,118 @@
+.gmml-title {
+  width: fit-content;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.gmml-title:hover {
+  color: #1a73e8 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gmml-title:active {
+  opacity: 0.6;
+}
+
+#gmml-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  max-width: min(420px, 90vw);
+  padding: 5px;
+  border-radius: 16px;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+
+/* 顯示與否只看 hover，標題消失或滑鼠離開視窗時會自動收起 */
+html:has(.gmml-title:hover) #gmml-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  animation: gmml-glow 3s linear infinite;
+}
+
+/* 旋轉的彩虹底，被內層蓋住後只露出外框 */
+#gmml-tooltip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  background: conic-gradient(#ff2d78, #ff9f1c, #ffe600, #2dff8f, #19d3ff, #7a5cff, #ff2d78);
+  animation: gmml-spin 2.5s linear infinite;
+}
+
+#gmml-tooltip > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 11px;
+  background: #17181c;
+  color: #fff;
+  font: 500 15px/1.4 sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#gmml-tooltip kbd {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: #17181c;
+  font: 700 13px/1.5 sans-serif;
+  white-space: nowrap;
+}
+
+@keyframes gmml-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes gmml-glow {
+  0%, 100% { box-shadow: 0 0 22px 3px #ff2d78b0; }
+  33% { box-shadow: 0 0 22px 3px #19d3ffb0; }
+  66% { box-shadow: 0 0 22px 3px #7a5cffb0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.gmml-title:hover) #gmml-tooltip,
+  #gmml-tooltip::before {
+    animation: none;
+  }
+
+  #gmml-tooltip::before {
+    transform: translate(-50%, -50%);
+  }
+}
+
+html.gmml-copying [data-skw-id="containing-dialog"] {
+  visibility: hidden !important;
+}
+
+#gmml-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: 80vw;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #202124;
+  color: #fff;
+  font: 14px/1.4 sans-serif;
+  pointer-events: none;
+}
+
+#gmml-toast:empty {
+  display: none;
+}

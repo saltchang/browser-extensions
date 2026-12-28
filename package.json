@@ -1,0 +1,25 @@
+{
+  "name": "browser-extensions",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "git config core.hooksPath .githooks",
+    "test": "node --test",
+    "lint": "for d in firefox/*/; do web-ext lint --warnings-as-errors --source-dir \"$d\" || exit 1; done",
+    "build": "for d in firefox/*/; do web-ext build --overwrite-dest --source-dir \"$d\" --artifacts-dir dist || exit 1; done",
+    "check": "npm test && npm run lint",
+    "secrets": "gitleaks git --redact --verbose"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "**/*.test.mjs",
+      "**/*.md"
+    ]
+  },
+  "devDependencies": {
+    "web-ext": "10.10.0"
+  }
+}

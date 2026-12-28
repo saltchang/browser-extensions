@@ -1,0 +1,19 @@
+[extend]
+useDefault = true
+
+# The default rules do not know addons.mozilla.org (AMO) signing credentials.
+[[rules]]
+id = "amo-jwt-issuer"
+description = "AMO API key (JWT issuer)"
+regex = '''\buser:\d{5,}:\d{1,5}\b'''
+keywords = ["user:"]
+
+# An AMO secret is a bare 64-digit hex string, so any such string is suspect.
+[[rules]]
+id = "amo-jwt-secret"
+description = "64-digit hex string, the format of an AMO API secret"
+regex = '''(?i)\b[0-9a-f]{64}\b'''
+
+# Workflows pin downloads by SHA-256.
+[[rules.allowlists]]
+paths = ['''^\.github/workflows/''']

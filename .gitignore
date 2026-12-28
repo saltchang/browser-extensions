@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+web-ext-artifacts/
+*.xpi
+*.crx
+*.zip
+
+# Secrets and signing keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor, OS and local tool state
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+.playwright-mcp/
+.amo-upload-uuid
+*.log
