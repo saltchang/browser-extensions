@@ -6,7 +6,8 @@ Copies the share link of a Google Maps place as Markdown. 點地點名稱，複�
 | --- | --- | --- |
 | Main name | Left | `[Kawayoshi (川よし)](https://maps.app.goo.gl/…)` |
 | Main name | Right | `[Kawayoshi](https://maps.app.goo.gl/…)` |
-| Original-language name | Left | `[川よし](https://maps.app.goo.gl/…)` |
+| Original-language name | Left | `[川よし(Kawayoshi)](https://maps.app.goo.gl/…)` |
+| Original-language name | Right | `[川よし](https://maps.app.goo.gl/…)` |
 
 Use `Shift` + right click for the browser's own menu.
 

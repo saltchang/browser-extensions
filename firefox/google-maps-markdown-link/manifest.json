@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Markdown Link for Google Maps",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "在 Google Maps 點地點名稱，複製 Markdown 格式的分享連結。",
   "homepage_url": "https://github.com/saltchang/browser-extensions",
   "icons": { "48": "icon.svg", "96": "icon.svg" },

@@ -42,6 +42,7 @@ function setup({ name, original, url = URL_X }) {
   });
   const h2 = original && heading('h2', original);
   const h1 = heading('h1', name, { parentElement: { nextElementSibling: h2 } });
+  if (h2) h2.previousElementSibling = { querySelector: () => h1 };
 
   vm.runInNewContext(code, {
     window: {}, AbortController, Blob, ClipboardItem, setTimeout, clearTimeout,
@@ -76,15 +77,16 @@ function setup({ name, original, url = URL_X }) {
   return { h1, h2, press, written, toast };
 }
 
-test('主標左鍵附上副標、右鍵只有主標，副標左鍵只有副標', async () => {
+test('左鍵附上另一個名稱，右鍵只有自己', async () => {
   const { h1, h2, press, written } = setup({ name: 'Kawayoshi', original: '川よし' });
   await press(h1);
   assert.equal(await press(h1, 'contextmenu'), true);
   await press(h2);
-  assert.equal(await press(h2, 'contextmenu'), false, '副標保留原本的右鍵選單');
+  assert.equal(await press(h2, 'contextmenu'), true);
   assert.deepEqual(written, [
     `[Kawayoshi (川よし)](${URL_X})`,
     `[Kawayoshi](${URL_X})`,
+    `[川よし(Kawayoshi)](${URL_X})`,
     `[川よし](${URL_X})`,
   ]);
 });

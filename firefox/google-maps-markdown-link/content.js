@@ -106,10 +106,13 @@
     }
   }
 
-  // 左右鍵各自要複製的名稱；副標不處理右鍵，保留瀏覽器原本的選單
+  // 左鍵附上另一個名稱，右鍵只有自己
   function namesOf(title) {
     const name = nameOf(title);
-    if (!title.matches('h1')) return { left: name };
+    if (title.matches('h2')) {
+      const main = nameOf(title.previousElementSibling.querySelector('h1'));
+      return { left: `${name}(${main})`, right: name };
+    }
     const subtitle = title.parentElement.nextElementSibling;
     const original = subtitle?.matches('h2') && nameOf(subtitle);
     return { left: original ? `${name} (${original})` : name, right: name };
@@ -124,7 +127,7 @@
       document.body.append(el);
     }
     const { left, right } = namesOf(title);
-    const rows = [['左鍵', left], ['右鍵', right]].filter(([, name]) => name);
+    const rows = [['左鍵', left], ['右鍵', right]];
     el.firstChild.replaceChildren(
       ...rows.flatMap(([key, name]) => {
         const kbd = document.createElement('kbd');
@@ -158,7 +161,7 @@
     if (!title || (!selection.isCollapsed && selection.containsNode(title, true))) return;
     const name = namesOf(title)[button];
     const shareButton = findShareButton(title);
-    if (!name || !shareButton) return;
+    if (!shareButton) return;
     event.preventDefault();
     if (!busy) copy(name, shareButton);
   }
