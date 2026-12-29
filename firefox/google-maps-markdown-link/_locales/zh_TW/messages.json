@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Google 地圖 Markdown 連結複製"
+  },
+  "description": {
+    "message": "在 Google 地圖點地點名稱，一鍵複製 Markdown 連結，方便貼到 Obsidian、Notion 或旅遊筆記。"
+  }
+}

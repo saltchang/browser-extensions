@@ -4,9 +4,9 @@
 
 Salt Chang 開發的瀏覽器小工具，支援 Firefox 與 Chromium 兩個體系。
 
-| 擴充套件 | 瀏覽器 | 功能 |
-| --- | --- | --- |
-| [Markdown Link for Google Maps](firefox/google-maps-markdown-link/) | Firefox | 點地點名稱，複製 Markdown 格式的分享連結 |
+| 擴充套件 | 瀏覽器 | 功能 | 版本 |
+| --- | --- | --- | --- |
+| [Google 地圖 Markdown 連結複製](firefox/google-maps-markdown-link/) | Firefox | 點地點名稱，複製 Markdown 格式的分享連結 | [Releases](https://github.com/saltchang/browser-extensions/releases?q=google-maps-markdown-link&expanded=true) |
 
 ## 目錄結構
 
@@ -30,9 +30,11 @@ npm run build   # 打包到 dist/
 
 ## 發布 Firefox 擴充套件
 
-1. 調高該擴充套件 `manifest.json` 的 `version`。
-2. 執行 `npm run check && npm run build`。
-3. 到 [addons.mozilla.org](https://addons.mozilla.org/developers/) 上傳 `dist/` 裡的檔案。選「On this site」會公開上架，選「On your own」則只取得簽署後的檔案。
+調高該擴充套件 `manifest.json` 的 `version`，再合併到 `main`。檢查通過後，CI 會把該版本送到 [addons.mozilla.org](https://addons.mozilla.org/)（AMO），並建立 tag 為 `<名稱>-v<版本>` 的 GitHub release。版本已有 tag 的擴充套件不受影響。
+
+商店說明放在各擴充套件的 `amo-metadata.json`。CI 每次發布都會送出它，所以請改這個檔案，不要在 AMO 網站上改。
+
+發布需要在 `amo` environment 設定 secret `WEB_EXT_API_KEY` 與 `WEB_EXT_API_SECRET`，並把 repository variable `AMO_PUBLISH` 設為 `true`。設成其他值就會停止發布。
 
 不要 commit AMO API 憑證。機密掃描認得它們的格式，但只是最後一道防線；憑證一旦推上 GitHub，就要立刻撤銷。
 

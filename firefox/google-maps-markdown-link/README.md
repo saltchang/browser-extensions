@@ -1,4 +1,4 @@
-# Markdown Link for Google Maps
+# Copy Markdown Link for Google Maps
 
 Copies the share link of a Google Maps place as Markdown. 點地點名稱，複製 Markdown 格式的分享連結。
 

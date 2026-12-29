@@ -5,6 +5,10 @@
   const SHARE_URL = /^https:\/\/maps\.app\.goo\.gl\/[^\s()]+$/;
   const SHARE_ICON = '\ue80d'; // 圖示字元不隨介面語言改變，aria-label 會
   const TIMEOUT = 8000;
+  // MAIN world 沒有 browser.i18n，所以跟著頁面語言選文字
+  const TEXT = document.documentElement.lang.startsWith('zh')
+    ? { left: '左鍵', right: '右鍵', copy: '複製', copied: '已複製', failed: '複製失敗，請再試一次' }
+    : { left: 'Left click', right: 'Right click', copy: 'Copy', copied: 'Copied', failed: 'Copy failed. Please try again.' };
 
   // 重新載入擴充套件時，舊程式仍留在已開啟的分頁；先停用它，避免同一次點擊處理兩次
   window.__gmmlController?.abort();
@@ -95,10 +99,10 @@
       shareButton.click();
       const copyLink = await until(() => document.querySelector(COPY_LINK), TIMEOUT);
       if (!copyLink) throw new Error('找不到 Copy Link 按鈕');
-      toast(`已複製 ${await copyAsMarkdown(name, copyLink)}`);
+      toast(`${TEXT.copied} ${await copyAsMarkdown(name, copyLink)}`);
     } catch (error) {
-      console.error('[Markdown Link for Google Maps]', error);
-      toast('複製失敗，請再試一次');
+      console.error('[Copy Markdown Link for Google Maps]', error);
+      toast(TEXT.failed);
     } finally {
       await closeDialog();
       document.documentElement.classList.remove('gmml-copying');
@@ -127,13 +131,13 @@
       document.body.append(el);
     }
     const { left, right } = namesOf(title);
-    const rows = [['左鍵', left], ['右鍵', right]];
+    const rows = [[TEXT.left, left], [TEXT.right, right]];
     el.firstChild.replaceChildren(
       ...rows.flatMap(([key, name]) => {
         const kbd = document.createElement('kbd');
         kbd.textContent = key;
         const text = document.createElement('span');
-        text.textContent = `複製 ${name}`;
+        text.textContent = `${TEXT.copy} ${name}`;
         return [kbd, text];
       }),
     );

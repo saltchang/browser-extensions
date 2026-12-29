@@ -51,6 +51,7 @@ function setup({ name, original, url = URL_X }) {
     getSelection: () => ({ isCollapsed: true }),
     document: {
       documentElement: {
+        lang: 'en',
         classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) },
       },
       getElementById: (id) => {
@@ -108,6 +109,6 @@ for (const url of ['oops', 'https://evil.example/x', `${URL_X})[y](https://evil.
     const { h1, press, written, toast } = setup({ name: 'A', url });
     await press(h1);
     assert.deepEqual(written, []);
-    assert.match(toast.textContent, /複製失敗/);
+    assert.match(toast.textContent, /Copy failed/);
   });
 }

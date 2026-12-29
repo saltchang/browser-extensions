@@ -5,12 +5,17 @@ on:
   pull_request:
   schedule:
     - cron: "17 3 * * 1"
+  workflow_dispatch:
 
 permissions: {}
 
+defaults:
+  run:
+    shell: bash # turns on pipefail
+
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} # never stop a release halfway
 
 jobs:
   check:
@@ -65,3 +70,76 @@ jobs:
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
+
+  unreleased:
+    name: Find unreleased versions
+    needs: [check, secrets, workflows]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule' && vars.AMO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      names: ${{ steps.find.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: find
+        run: |
+          names=$(for manifest in firefox/*/manifest.json; do
+            name=$(basename "$(dirname "$manifest")")
+            tag="$name-v$(jq -r .version "$manifest")"
+            git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null || echo "$name"
+          done | jq -Rnc '[inputs]')
+          echo "names=$names" | tee -a "$GITHUB_OUTPUT"
+
+  release:
+    name: Release ${{ matrix.name }}
+    needs: unreleased
+    if: needs.unreleased.outputs.names != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: amo
+    permissions:
+      contents: write # create the tag and the GitHub release
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.unreleased.outputs.names) }}
+    env:
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - name: Build
+        run: |
+          tag="$NAME-v$(jq -r .version "firefox/$NAME/manifest.json")"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          npx web-ext build --source-dir "firefox/$NAME" --artifacts-dir dist --filename "$tag.zip"
+      - name: Submit to AMO
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+        run: |
+          # A rerun after a failed GitHub release finds the version already on AMO
+          npx web-ext sign --channel listed --approval-timeout 0 --no-input \
+            --source-dir "firefox/$NAME" --artifacts-dir "$RUNNER_TEMP/amo" \
+            --amo-metadata "firefox/$NAME/amo-metadata.json" 2>&1 | tee "$RUNNER_TEMP/sign.log" ||
+            grep -qE 'Version .+ already exists' "$RUNNER_TEMP/sign.log"
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match "$NAME-v*" 2>/dev/null || true)
+          git log --format='- %s (%h)' "${previous:+$previous..}HEAD" -- "firefox/$NAME" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "dist/$TAG.zip" --target "$GITHUB_SHA" --latest=false \
+            --title "$NAME ${TAG##*-v}" --notes-file "$RUNNER_TEMP/notes.md"

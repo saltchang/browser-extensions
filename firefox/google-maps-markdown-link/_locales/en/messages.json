@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Copy Markdown Link for Google Maps"
+  },
+  "description": {
+    "message": "Click a place name on Google Maps to copy its share link as Markdown. Great for Obsidian, Notion and travel notes."
+  }
+}

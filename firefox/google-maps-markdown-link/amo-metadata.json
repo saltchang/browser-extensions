@@ -1,0 +1,19 @@
+{
+  "categories": [
+    "bookmarks"
+  ],
+  "summary": {
+    "en-US": "Click a place name on Google Maps to copy its share link as Markdown. Great for Obsidian, Notion and travel notes.",
+    "zh-TW": "在 Google 地圖點地點名稱，一鍵複製 Markdown 連結，方便貼到 Obsidian、Notion 或旅遊筆記。"
+  },
+  "description": {
+    "en-US": "Copy a Google Maps place as a Markdown link with one click.\n\nOn the main name:\n• Left click copies [Kawayoshi (川よし)](share link)\n• Right click copies [Kawayoshi](share link)\n\nOn the original-language name below it:\n• Left click copies [川よし(Kawayoshi)](share link)\n• Right click copies [川よし](share link)\n\nThe link is the same short link you get from Share > Copy Link. Use Shift + right click for the browser's own menu.\n\nPrivacy: the extension collects nothing, stores nothing and never reads your clipboard.\n\nWorks on www.google.com/maps and www.google.com.tw/maps. Not affiliated with or endorsed by Google.",
+    "zh-TW": "點一下就能把 Google 地圖的地點複製成 Markdown 連結。\n\n主要名稱：\n• 左鍵複製 [Kawayoshi (川よし)](分享連結)\n• 右鍵複製 [Kawayoshi](分享連結)\n\n下方的原文名稱：\n• 左鍵複製 [川よし(Kawayoshi)](分享連結)\n• 右鍵複製 [川よし](分享連結)\n\n連結就是「分享」裡「Copy Link」的短網址。需要瀏覽器原本的選單時，請按 Shift + 右鍵。\n\n隱私：不收集、不儲存任何資料，也不會讀取你的剪貼簿。\n\n支援 www.google.com/maps 與 www.google.com.tw/maps。本擴充套件與 Google 無關，也未獲其認可。"
+  },
+  "homepage": {
+    "en-US": "https://github.com/saltchang/browser-extensions"
+  },
+  "version": {
+    "license": "MIT"
+  }
+}

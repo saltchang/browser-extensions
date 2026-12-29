@@ -16,7 +16,8 @@
   "webExt": {
     "ignoreFiles": [
       "**/*.test.mjs",
-      "**/*.md"
+      "**/*.md",
+      "amo-metadata.json"
     ]
   },
   "devDependencies": {
